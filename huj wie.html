@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Papuga — Bonus Generator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at center, #242424 0%, #0c0c0c 55%, #030303 100%);
+    color: white;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================
+   GŁÓWNY PANEL
+========================= */
+
+.container {
+    width: 900px;
+    max-width: 95%;
+    text-align: center;
+}
+
+.title {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: #ff2929;
+    text-shadow: 0 0 20px rgba(255,0,0,.5);
+}
+
+.subtitle {
+    color: #666;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-top: 8px;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   PAPUGA
+========================= */
+
+.parrot {
+    width: 520px;
+    height: 610px;
+    margin: auto;
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e82b2b 0%,
+            #c71919 25%,
+            #8b1010 55%,
+            #4b0808 100%
+        );
+
+    clip-path: polygon(
+        45% 0%,
+        65% 3%,
+        78% 12%,
+        84% 25%,
+        92% 38%,
+        100% 50%,
+        91% 60%,
+        82% 66%,
+        76% 84%,
+        66% 100%,
+        35% 100%,
+        25% 87%,
+        18% 72%,
+        7% 66%,
+        0% 53%,
+        10% 42%,
+        15% 28%,
+        25% 15%
+    );
+
+    box-shadow:
+        0 0 40px rgba(255,0,0,.15);
+
+    overflow: hidden;
+}
+
+/* =========================
+   PIÓRA
+========================= */
+
+.parrot::before {
+    content: "";
+    position: absolute;
+
+    width: 230px;
+    height: 420px;
+
+    left: 15px;
+    top: 100px;
+
+    background:
+        linear-gradient(
+            160deg,
+            #1767d2,
+            #103b91 55%,
+            #071d55
+        );
+
+    clip-path: polygon(
+        100% 0,
+        70% 20%,
+        45% 40%,
+        30% 65%,
+        0 100%,
+        25% 45%,
+        45% 20%
+    );
+}
+
+/* ŻÓŁTE PIÓRA */
+
+.parrot::after {
+    content: "";
+
+    position: absolute;
+
+    width: 210px;
+    height: 370px;
+
+    right: 20px;
+    top: 180px;
+
+    background:
+        linear-gradient(
+            160deg,
+            #ffe94a,
+            #e6a51a 60%,
+            #a96608
+        );
+
+    clip-path: polygon(
+        0 0,
+        70% 25%,
+        100% 55%,
+        70% 100%,
+        35% 70%,
+        45% 40%
+    );
+}
+
+/* =========================
+   GŁOWA
+========================= */
+
+.head {
+    position: absolute;
+
+    width: 300px;
+    height: 250px;
+
+    top: 35px;
+    left: 105px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ef3838,
+            #bd1717 60%,
+            #720b0b
+        );
+
+    border-radius: 48% 55% 45% 45%;
+
+    z-index: 3;
+}
+
+.eye {
+    position: absolute;
+
+    width: 45px;
+    height: 45px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    left: 195px;
+    top: 95px;
+
+    z-index: 5;
+
+    box-shadow: inset 0 0 0 8px #111;
+}
+
+.eye::after {
+    content: "";
+
+    position: absolute;
+
+    width: 15px;
+    height: 15px;
+
+    background: black;
+
+    border-radius: 50%;
+
+    left: 7px;
+    top: 7px;
+}
+
+/* DZIOB */
+
+.beak {
+    position: absolute;
+
+    width: 115px;
+    height: 85px;
+
+    right: 65px;
+    top: 135px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffd33d,
+            #d9820c
+        );
+
+    clip-path: polygon(
+        0 15%,
+        100% 50%,
+        0 100%
+    );
+
+    z-index: 6;
+}
+
+/* =========================
+   OKNO NA PAPUDZE
+========================= */
+
+.bonus-window {
+
+    position: absolute;
+
+    width: 390px;
+    height: 230px;
+
+    left: 65px;
+    top: 285px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15,15,15,.97),
+            rgba(4,4,4,.98)
+        );
+
+    border: 3px solid #3b3b3b;
+
+    box-shadow:
+        0 0 0 3px #111,
+        0 0 30px rgba(0,0,0,.9);
+
+    z-index: 20;
+
+    padding: 18px;
+}
+
+/* NAGŁÓWEK OKNA */
+
+.window-title {
+
+    font-size: 15px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    color: #ddd;
+
+    border-bottom: 1px solid #333;
+
+    padding-bottom: 12px;
+
+    margin-bottom: 14px;
+}
+
+/* BONUSY */
+
+.bonuses {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+}
+
+.bonus {
+
+    height: 125px;
+
+    background: #101010;
+
+    border: 1px solid #303030;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    transition: .25s;
+}
+
+.bonus:hover {
+    transform: translateY(-3px);
+    border-color: #555;
+}
+
+.rarity {
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 9px;
+
+    font-weight: bold;
+}
+
+.common {
+    color: #aaa;
+}
+
+.rare {
+    color: #4da6ff;
+}
+
+.epic {
+    color: #b94dff;
+}
+
+.legendary {
+    color: #ffb52e;
+}
+
+.mythic {
+    color: #ff2424;
+    text-shadow: 0 0 10px red;
+}
+
+.bonus-name {
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    margin-bottom: 7px;
+}
+
+.description {
+
+    color: #777;
+
+    font-size: 10px;
+
+    max-width: 90%;
+}
+
+/* =========================
+   PRZYCISK
+========================= */
+
+button {
+
+    margin-top: 30px;
+
+    padding: 16px 55px;
+
+    background: #d71919;
+
+    color: white;
+
+    border: none;
+
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+button:hover {
+
+    background: #ff2929;
+
+    box-shadow:
+        0 0 25px rgba(255,0,0,.4);
+
+    transform: scale(1.04);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* =========================
+   ANIMACJA LOSOWANIA
+========================= */
+
+.rolling {
+
+    animation: shake .12s infinite;
+}
+
+@keyframes shake {
+
+    0% {
+        transform: translateX(-3px);
+    }
+
+    50% {
+        transform: translateX(3px);
+    }
+
+    100% {
+        transform: translateX(-3px);
+    }
+}
+
+/* =========================
+   MYTHIC
+========================= */
+
+.jackpot {
+
+    border-color: #ff2020;
+
+    animation:
+        glow .5s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+        box-shadow:
+            0 0 5px rgba(255,0,0,.2);
+    }
+
+    to {
+        box-shadow:
+            0 0 30px rgba(255,0,0,.8);
+    }
+}
+
+.stats {
+
+    margin-top: 20px;
+
+    color: #555;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+.stats span {
+    color: #ddd;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .parrot {
+        width: 390px;
+        height: 500px;
+        transform: scale(.8);
+        margin: -50px auto;
+    }
+
+    .bonus-window {
+        transform: scale(.8);
+        transform-origin: center;
+    }
+
+    .title {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        ANARCHIA
+    </div>
+
+    <div class="subtitle">
+        PAPUSZKA BONUS GENERATOR
+    </div>
+
+
+    <!-- PAPUGA -->
+
+    <div class="parrot" id="parrot">
+
+        <div class="head"></div>
+
+        <div class="eye"></div>
+
+        <div class="beak"></div>
+
+
+        <!-- OKNO W PAPUDZE -->
+
+        <div class="bonus-window">
+
+            <div class="window-title">
+                WYLOSOWANE BONUSY
+            </div>
+
+            <div class="bonuses">
+
+                <div class="bonus" id="bonus1">
+
+                    <div
+                        class="rarity common"
+                        id="rarity1"
+                    >
+                        SYSTEM
+                    </div>
+
+                    <div
+                        class="bonus-name"
+                        id="name1"
+                    >
+                        ???
+                    </div>
+
+                    <div
+                        class="description"
+                        id="desc1"
+                    >
+                        Oczekiwanie...
+                    </div>
+
+                </div>
+
+
+                <div class="bonus" id="bonus2">
+
+                    <div
+                        class="rarity common"
+                        id="rarity2"
+                    >
+                        SYSTEM
+                    </div>
+
+                    <div
+                        class="bonus-name"
+                        id="name2"
+                    >
+                        ???
+                    </div>
+
+                    <div
+                        class="description"
+                        id="desc2"
+                    >
+                        Oczekiwanie...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <button
+        id="rollButton"
+        onclick="roll()"
+    >
+        LOSUJ BONUS
+    </button>
+
+
+    <div class="stats">
+
+        ROLLE:
+        <span id="rolls">0</span>
+
+        &nbsp;&nbsp;&nbsp;
+
+        NAJLEPSZY:
+        <span id="best">—</span>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   BONUSY
+========================= */
+
+const bonuses = [
+
+    {
+        name: "Siła I",
+        rarity: "common",
+        chance: 30,
+        desc: "+3 DMG",
+        score: 1
+    },
+
+    {
+        name: "Pośpiech I",
+        rarity: "common",
+        chance: 30,
+        desc: "Szybsze kopanie",
+        score: 1
+    },
+
+    {
+        name: "Szybkość I",
+        rarity: "common",
+        chance: 25,
+        desc: "+10% szybkości",
+        score: 1
+    },
+
+    {
+        name: "Odporność I",
+        rarity: "common",
+        chance: 20,
+        desc: "Zmniejszone obrażenia",
+        score: 1
+    },
+
+    {
+        name: "Siła II",
+        rarity: "rare",
+        chance: 15,
+        desc: "+6 DMG",
+        score: 2
+    },
+
+    {
+        name: "Pośpiech II",
+        rarity: "rare",
+        chance: 15,
+        desc: "Znacznie szybsze kopanie",
+        score: 2
+    },
+
+    {
+        name: "Szybkość II",
+        rarity: "rare",
+        chance: 12,
+        desc: "+20% szybkości",
+        score: 2
+    },
+
+    {
+        name: "Regeneracja I",
+        rarity: "rare",
+        chance: 10,
+        desc: "Powolna regeneracja HP",
+        score: 2
+    },
+
+    {
+        name: "Siła III",
+        rarity: "epic",
+        chance: 7,
+        desc: "+9 DMG",
+        score: 3
+    },
+
+    {
+        name: "Szybkość III",
+        rarity: "epic",
+        chance: 6,
+        desc: "+30% szybkości",
+        score: 3
+    },
+
+    {
+        name: "Absorpcja II",
+        rarity: "epic",
+        chance: 5,
+        desc: "+4 dodatkowe serca",
+        score: 3
+    },
+
+    {
+        name: "Regeneracja II",
+        rarity: "epic",
+        chance: 5,
+        desc: "Szybka regeneracja HP",
+        score: 3
+    },
+
+    {
+        name: "Siła IV",
+        rarity: "legendary",
+        chance: 2,
+        desc: "+12 DMG",
+        score: 4
+    },
+
+    {
+        name: "Pośpiech IV",
+        rarity: "legendary",
+        chance: 2,
+        desc: "Ekstremalnie szybkie kopanie",
+        score: 4
+    },
+
+    {
+        name: "Szybkość IV",
+        rarity: "legendary",
+        chance: 1.5,
+        desc: "+40% szybkości",
+        score: 4
+    },
+
+    {
+        name: "Siła V",
+        rarity: "mythic",
+        chance: 0.5,
+        desc: "+15 DMG",
+        score: 5
+    },
+
+    {
+        name: "NIEŚMIERTELNOŚĆ",
+        rarity: "mythic",
+        chance: 0.1,
+        desc: "Ogromna odporność",
+        score: 5
+    }
+
+];
+
+
+let rolls = 0;
+let bestScore = 0;
+
+
+/* =========================
+   LOSOWANIE
+========================= */
+
+function weightedRandom(pool) {
+
+    let total = 0;
+
+    pool.forEach(bonus => {
+        total += bonus.chance;
+    });
+
+    let random = Math.random() * total;
+
+    for (const bonus of pool) {
+
+        random -= bonus.chance;
+
+        if (random <= 0) {
+            return bonus;
+        }
+    }
+}
+
+
+/* =========================
+   POKAZANIE BONUSU
+========================= */
+
+function showBonus(slot, bonus) {
+
+    const box =
+        document.getElementById("bonus" + slot);
+
+    const rarity =
+        document.getElementById("rarity" + slot);
+
+    const name =
+        document.getElementById("name" + slot);
+
+    const desc =
+        document.getElementById("desc" + slot);
+
+
+    rarity.textContent =
+        bonus.rarity.toUpperCase();
+
+    rarity.className =
+        "rarity " + bonus.rarity;
+
+    name.textContent =
+        bonus.name;
+
+    desc.textContent =
+        bonus.desc;
+
+
+    if (bonus.rarity === "mythic") {
+
+        box.classList.add("jackpot");
+
+    } else {
+
+        box.classList.remove("jackpot");
+
+    }
+}
+
+
+/* =========================
+   ROLL
+========================= */
+
+function roll() {
+
+    const button =
+        document.getElementById("rollButton");
+
+    const parrot =
+        document.getElementById("parrot");
+
+    const box1 =
+        document.getElementById("bonus1");
+
+    const box2 =
+        document.getElementById("bonus2");
+
+
+    button.disabled = true;
+
+    rolls++;
+
+    document.getElementById("rolls")
+        .textContent = rolls;
+
+
+    box1.classList.add("rolling");
+    box2.classList.add("rolling");
+
+
+    /*
+       KOPIA PULI
+
+       Po wylosowaniu bonus jest
+       usuwany z puli.
+
+       Dzięki temu nie ma dwóch
+       identycznych bonusów.
+    */
+
+    let pool = [...bonuses];
+
+    let results = [];
+
+
+    for (let i = 0; i < 2; i++) {
+
+        const selected =
+            weightedRandom(pool);
+
+        results.push(selected);
+
+        pool = pool.filter(
+            bonus => bonus !== selected
+        );
+    }
+
+
+    /* ANIMACJA */
+
+    let animation =
+        setInterval(() => {
+
+            const random1 =
+                bonuses[
+                    Math.floor(
+                        Math.random() *
+                        bonuses.length
+                    )
+                ];
+
+            const random2 =
+                bonuses[
+                    Math.floor(
+                        Math.random() *
+                        bonuses.length
+                    )
+                ];
+
+            showBonus(1, random1);
+            showBonus(2, random2);
+
+        }, 80);
+
+
+    /* PIERWSZY BONUS */
+
+    setTimeout(() => {
+
+        clearInterval(animation);
+
+        showBonus(
+            1,
+            results[0]
+        );
+
+        box1.classList.remove("rolling");
+
+    }, 900);
+
+
+    /* DRUGI BONUS */
+
+    setTimeout(() => {
+
+        showBonus(
+            2,
+            results[1]
+        );
+
+        box2.classList.remove("rolling");
+
+        button.disabled = false;
+
+
+        /* NAJLEPSZY */
+
+        const best =
+            Math.max(
+                results[0].score,
+                results[1].score
+            );
+
+
+        if (best > bestScore) {
+
+            bestScore = best;
+
+            const names = [
+                "COMMON",
+                "RARE",
+                "EPIC",
+                "LEGENDARY",
+                "MYTHIC"
+            ];
+
+            document.getElementById("best")
+                .textContent =
+                names[best - 1];
+        }
+
+    }, 1350);
+
+}
+
+</script>
+
+</body>
+</html>
